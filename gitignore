@@ -1,0 +1,37 @@
+# Arduino IDE build artifacts
+*.ino.bin
+*.ino.elf
+*.ino.map
+*.ino.merged.bin
+*.ino.bootloader.bin
+*.ino.partitions.bin
+*.ino.partitions_flashed.bin
+*.ino.bootloader_flashed.bin
+*.ino_flashed.bin
+boot_app0.bin
+build.options.json
+flash_args
+sdkconfig
+partitions.csv
+build/
+
+# OS/editor cruft
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+Icon?
