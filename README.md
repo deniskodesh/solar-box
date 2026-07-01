@@ -12,7 +12,7 @@ via an INA226 sensor and an external shunt, and switches two relays:
   below it (hysteresis), either as a fixed wattage or dynamically as a
   percentage of the recent peak power.
 
-![Wiring diagram](docs/images/wiring-diagram.svg)
+![Wiring diagram](wiring-diagram.svg)
 
 ## Features
 
@@ -42,7 +42,7 @@ via an INA226 sensor and an external shunt, and switches two relays:
 | 2× 120W solar panels | Common input, feeding the shunt → controller → relays |
 | ES8311 audio codec | Present on some board variants, **currently disabled** in firmware (`ENABLE_SOUND 0`) pending vendor confirmation of the pin mapping |
 
-See [`docs/wiring.md`](docs/wiring.md) for the full pin table.
+See [`wiring.md`](wiring.md) for the full pin table.
 
 ## Getting started
 
@@ -65,18 +65,17 @@ Board settings (Tools menu), important ones:
 
 ### 2. Files
 
-- `firmware/solar_monitor.ino` — the main sketch
-- `lgfx_config.h` — **board-specific LovyanGFX config, not included in this
-  repo.** Copy your own next to the `.ino` file (must define the panel type,
-  SPI pins, and touch controller for your board). See the
-  [LovyanGFX docs](https://github.com/lovyan03/LovyanGFX) for examples
-  matching ILI9341 + FT6336G boards.
+- `solar_box.ino` — the main sketch
+- `lgfx_config.h` — LovyanGFX config for this exact board
+  (ESP32-S3 ES3C28P, ILI9341 panel + FT6336 touch). If you're using a
+  different board, check the pin definitions at the top of the file first —
+  that's the most common thing that needs changing.
 
 ### 3. First flash (USB, required once)
 
 The first flash must be done over USB with a partition scheme that includes
 two app slots — this is what makes OTA updates possible afterwards. See
-[Partition scheme details](docs/troubleshooting.md#ota-update-fails-with-not-enough-space)
+[Partition scheme details](troubleshooting.md#ota-update-fails-with-not-enough-space)
 if you hit "not enough space" errors.
 
 ### 4. Connect
@@ -92,7 +91,7 @@ if you hit "not enough space" errors.
 1. Arduino IDE → **Sketch → Export Compiled Binary**
 2. Open **http://192.168.4.1/update**
 3. Upload the `*.ino.bin` file (not `.merged.bin`, `.bootloader.bin`, or
-   `.partitions.bin` — see [docs/troubleshooting.md](docs/troubleshooting.md)
+   `.partitions.bin` — see [troubleshooting.md](troubleshooting.md)
    for what each exported file is for)
 4. The board reboots automatically once flashing finishes
 
@@ -118,7 +117,7 @@ authentication (LAN-only, protected by the Wi-Fi password):
 
 ## Troubleshooting
 
-See [docs/troubleshooting.md](docs/troubleshooting.md) — covers sensor not
+See [troubleshooting.md](troubleshooting.md) — covers sensor not
 found, 0W readings, OTA partition errors, and the I2C bus scanner.
 
 ## License
